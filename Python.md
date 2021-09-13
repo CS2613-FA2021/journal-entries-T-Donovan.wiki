@@ -1,1 +1,1 @@
-Welcome to the journal-entries-T-Donovan wiki!
+Welcome to the Python journal-entries-T-Donovan wiki!

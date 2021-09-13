@@ -1,1 +1,2 @@
-Welcome to the journal-entries-T-Donovan wiki!
+http://github.com - automatic!
+[GitHub](http://github.com)

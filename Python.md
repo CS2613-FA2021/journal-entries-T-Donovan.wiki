@@ -7,7 +7,10 @@ Welcome to the Python journal-entries-T-Donovan wiki!
 
 9/16/2021 
 - Watched a video explaining Object Oriented Programming (OOP) in python that was very helpful. [OOP Video Link.](https://www.youtube.com/watch?v=JeznW_7DlB0)
-- Learned from that video how to overload a parent classes variables, you need to define another __init__ in the child class. See the example below.
+- Learned from that video how to overload a parent class's variables, you need to define another __init__ in the child class. See the example below.
+
+A unique feature about python is that it uses the indentation of lines to define what code block belongs to a statement. An example of this can be seen in the code block below.
+
 ```python
 #This is the parent class
 class Dog:
@@ -21,4 +24,50 @@ class BigDog(Dog):
     def __init__(self, name, weight, days, age)
         super().__init__(name, weight, days) #This super() function is similar to java's super() function
         self.age = age
+```
+
+
+***
+
+
+# Week 2
+
+9/22/2021
+
+- Compiled my program for the first time to see if it would compile without any errors, and luckily I had not made any errors so far
+- Ran into an issue where the dog list I had created was not recognized outside of the `Kennel()` class. It was previously `dog_list.append(Dog(name, weight, days))`, but then after some research, and referring back to when I had to get variables in java, I came to the solution of having to refer to the class the dog_list was from. I then changed the line to `kennel.dog_list.append(Dog(name, weight, days))`, and that fixed the issue.
+
+9/23/2021
+
+I have now created the beginning of the textual interface for the menu of the dog program
+```python
+while(selection != 'X'):
+
+    selection = input('Enter: A - Add, R - Remove, P - Print, X - Close')
+    selection = selection.upper()
+
+    if selection == 'A':
+        name = input("Enter dogs name: ")
+        weight = input("Enter dogs weight: ")
+        days = input("Enter how many days the dog will be staying: ")
+        kennel.dog_list.append(Dog(name, weight, days))
+
+    elif selection == 'R':
+        #Remove dog from array
+        value = input("Enter the Dogs name: ")
+        value2 = input("Enter the Dogs weight: ")
+        kennel.dog_list.remove(value, value2)
+
+    elif selection == 'P':
+        #Print list
+        print(*kennel.dog_list, sep=", ")
+
+    elif selection == 'X':
+        selection = 'X'
+    
+    else:
+        print("Invalid input.")
+
+#exit program
+sys.exit("Exiting program.")
 ```

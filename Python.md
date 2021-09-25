@@ -71,3 +71,12 @@ while(selection != 'X'):
 #exit program
 sys.exit("Exiting program.")
 ```
+
+# Week 3
+
+9/25/2021
+- Learned that in order to import a class you must first tell python where the class is. See below
+
+`import Dog` This is the wrong way
+
+`from Dog import Dog` This is the right way and will import the class from the Dog python file

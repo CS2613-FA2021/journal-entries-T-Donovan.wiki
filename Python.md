@@ -83,6 +83,9 @@ sys.exit("Exiting program.")
 
 - Added the addDog method using the .append method for the list I am using to store the dogs.
 - Learned how to make/construct a `for` statement in python while creating the print method to print my list of dogs.
+```python
+for i in range(len(self.dog_list)):
+```
 - After learning how to use the `for` loop, I added the removeDog method that uses the .pop method for python lists because I could then loop through the list to find the correct dog to remove.
 
 > Something that I have not mentioned yet but I find interesting is that python does not require you to declare your variables or their type before you can use them. Personally, I find that it makes it easier to pick up as a language and slightly faster to program with.

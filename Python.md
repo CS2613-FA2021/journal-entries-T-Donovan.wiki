@@ -97,3 +97,23 @@ for i in range(len(self.dog_list)):
         cost_format = "{:.2f}".format(cost) #Using this .format method to only display two decimals
         print("You owe: $" + cost_format)
 ```
+
+- Added proper logic for calculating and checking the current units of the kennel, and if there was room to add another small/big dog.
+```python
+if(weight >= 10):
+       if(kennel.current_units + kennel.BIG_DOG > 15):
+               print("Sorry, there is not enough room in the kennel\n")
+        else:
+                kennel.addDog(name, weight, days, age)
+                print(name + " was added successfully!\n")
+                kennel.current_units = kennel.current_units + kennel.BIG_DOG
+                kennel.getCost()
+        else:
+                if(kennel.current_units + kennel.SMALL_DOG > 15):
+                        print("Sorry, there is not enough room in the kennel\n")
+        else:
+                kennel.addDog(name, weight, days, age)
+                print(name + " was added successfully!\n")
+                kennel.current_units = kennel.current_units + kennel.SMALL_DOG
+                kennel.getCost()
+```

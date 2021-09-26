@@ -72,6 +72,8 @@ while(selection != 'X'):
 sys.exit("Exiting program.")
 ```
 
+***
+
 # Week 3
 
 9/25/2021
@@ -80,6 +82,8 @@ sys.exit("Exiting program.")
 `import Dog` This is the wrong way
 
 `from Dog import Dog` This is the right way and will import the class from the Dog python file
+
+***
 
 - Added the addDog method using the .append method for the list I am using to store the dogs.
 - Learned how to make/construct a `for` statement in python while creating the print method to print my list of dogs.
@@ -90,7 +94,9 @@ for i in range(len(self.dog_list)):
 
 > Something that I have not mentioned yet but I find interesting is that python does not require you to declare your variables or their type before you can use them. Personally, I find that it makes it easier to pick up as a language and slightly faster to program with.
 
-- While adding the getCost method to my program I learned how to format the float variable to two decimal places to fit how a price would be displayed.
+***
+
+### While adding the getCost method to my program I learned how to format the float variable to two decimal places to fit how a price would be displayed.
 ```python
 def getCost(self):
     cost = self.dog_list[len(self.dog_list) - 1].cost()
@@ -98,7 +104,9 @@ def getCost(self):
     print("You owe: $" + cost_format)
 ```
 
-- Added proper logic for calculating and checking the current units of the kennel, and if there was room to add another small/big dog.
+***
+
+### Added proper logic for calculating and checking the current units of the kennel, and if there was room to add another small/big dog.
 ```python
 if(weight >= 10):
     if(kennel.current_units + kennel.BIG_DOG > 15):

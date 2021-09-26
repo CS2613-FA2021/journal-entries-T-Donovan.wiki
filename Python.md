@@ -9,7 +9,7 @@ Welcome to the Python journal-entries-T-Donovan wiki!
 - Watched a video explaining Object Oriented Programming (OOP) in python that was very helpful. [OOP Video Link.](https://www.youtube.com/watch?v=JeznW_7DlB0)
 - Learned from that video how to overload a parent class's variables, you need to define another __init__ in the child class. See the example below.
 
-A unique feature about python is that it uses the indentation of lines to define what code block belongs to a statement. An example of this can be seen in the code block below.
+> A unique feature about python is that it uses the indentation of lines to define what code block belongs to a statement. An example of this can be seen in the code block below.
 
 ```python
 #This is the parent class
@@ -80,3 +80,9 @@ sys.exit("Exiting program.")
 `import Dog` This is the wrong way
 
 `from Dog import Dog` This is the right way and will import the class from the Dog python file
+
+- Added the addDog method using the .append method for the list I am using to store the dogs.
+- Learned how to make/construct a `for` statement in python while creating the print method to print my list of dogs.
+- After learning how to use the `for` loop, I added the removeDog method that uses the .pop method for python lists because I could then loop through the list to find the correct dog to remove.
+
+> Something that I have not mentioned yet but I find interesting is that python does not require you to declare your variables or their type before you can use them. Personally, I find that it makes it easier to pick up as a language and slightly faster to program with.

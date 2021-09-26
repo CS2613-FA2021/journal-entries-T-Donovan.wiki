@@ -86,3 +86,11 @@ sys.exit("Exiting program.")
 - After learning how to use the `for` loop, I added the removeDog method that uses the .pop method for python lists because I could then loop through the list to find the correct dog to remove.
 
 > Something that I have not mentioned yet but I find interesting is that python does not require you to declare your variables or their type before you can use them. Personally, I find that it makes it easier to pick up as a language and slightly faster to program with.
+
+- While adding the getCost method to my program I learned how to format the float variable to two decimal places to fit how a price would be displayed.
+```python
+    def getCost(self):
+        cost = self.dog_list[len(self.dog_list) - 1].cost()
+        cost_format = "{:.2f}".format(cost) #Using this .format method to only display two decimals
+        print("You owe: $" + cost_format)
+```

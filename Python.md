@@ -2,10 +2,10 @@ Welcome to the Python journal-entries-T-Donovan wiki!
 
 # Week 1
 
-9/15/2021 
+### 9/15/2021 
 - Watched informational videos on how to use GitHub along with Visual Code to get a better understanding of how to use both applications in unison. [Video Link.](https://www.youtube.com/watch?v=3Tn58KQvWtU)
 
-9/16/2021 
+### 9/16/2021 
 - Watched a video explaining Object Oriented Programming (OOP) in python that was very helpful. [OOP Video Link.](https://www.youtube.com/watch?v=JeznW_7DlB0)
 - Learned from that video how to overload a parent class's variables, you need to define another __init__ in the child class. See the example below.
 
@@ -32,12 +32,12 @@ class BigDog(Dog):
 
 # Week 2
 
-9/22/2021
+### 9/22/2021
 
 - Compiled my program for the first time to see if it would compile without any errors, and luckily I had not made any errors so far
 - Ran into an issue where the dog list I had created was not recognized outside of the `Kennel()` class. It was previously `dog_list.append(Dog(name, weight, days))`, but then after some research, and referring back to when I had to get variables in java, I came to the solution of having to refer to the class the dog_list was from. I then changed the line to `kennel.dog_list.append(Dog(name, weight, days))`, and that fixed the issue.
 
-9/23/2021
+### 9/23/2021
 
 I have now created the beginning of the textual interface for the menu of the dog program
 ```python
@@ -76,7 +76,7 @@ sys.exit("Exiting program.")
 
 # Week 3
 
-9/25/2021
+### 9/25/2021
 - Learned that in order to import a class you must first tell python where the class is. See below
 
 `import Dog` This is the wrong way
@@ -125,3 +125,7 @@ else:
         kennel.current_units = kennel.current_units + kennel.SMALL_DOG
         kennel.getCost()
 ```
+
+***
+
+### 9/28/2021

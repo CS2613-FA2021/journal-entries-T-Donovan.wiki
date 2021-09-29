@@ -96,7 +96,7 @@ for i in range(len(self.dog_list)):
 
 ***
 
-### While adding the getCost method to my program I learned how to format the float variable to two decimal places to fit how a price would be displayed.
+**While adding the getCost method to my program I learned how to format the float variable to two decimal places to fit how a price would be displayed.**
 ```python
 def getCost(self):
     cost = self.dog_list[len(self.dog_list) - 1].cost()
@@ -106,7 +106,7 @@ def getCost(self):
 
 ***
 
-### Added proper logic for calculating and checking the current units of the kennel, and if there was room to add another small/big dog.
+**Added proper logic for calculating and checking the current units of the kennel, and if there was room to add another small/big dog.**
 ```python
 if(weight >= 10):
     if(kennel.current_units + kennel.BIG_DOG > 15):
@@ -129,7 +129,7 @@ else:
 ***
 
 ### 9/28/2021
-###  Firstly added the menu functionality and tested calling the functions that I will be putting the methods in
+**Firstly added the menu functionality and tested calling the functions that I will be putting the methods in**
 ```python
 selection = ''
 while(selection != 'X'):

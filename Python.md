@@ -175,3 +175,13 @@ sys.exit("Exiting program.")
 ```python
 if(((para[i] <= 'Z') and (para[i] >= 'A')) or ((para[i] <= 'z') and (para[i] >= 'a'))): #If character is a letter
 ```
+- The replace word function turned out to be a lot easier to make than I previously thought.
+The logic for this was done with a small `for` loop
+```python
+counter = 0
+
+    for i in range (len(dict)):
+        if(dict[i] == word):
+            dict[i] = new_word
+            counter += 1
+```

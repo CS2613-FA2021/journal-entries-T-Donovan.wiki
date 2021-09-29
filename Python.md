@@ -186,7 +186,7 @@ counter = 0
             counter += 1
 ```
 
-- I ran into some problems with the function that replaces a word at a given index in the dictionary because when initially taking the input for the index I did not cast it as an integer, so when adding the word you inputted, it would make a new index but the key of it was a string. This was obviously a problem and was fixed by casting the input as an integer as see below.
+I ran into some problems with the function that replaces a word at a given index in the dictionary because when initially taking the input for the index I did not cast it as an integer, so when adding the word you inputted, it would make a new index but the key of it was a string. This was obviously a problem and was fixed by casting the input as an integer as see below.
 
 ```python
 index = int(input("Input an index:\n"))

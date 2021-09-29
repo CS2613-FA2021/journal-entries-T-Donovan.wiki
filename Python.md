@@ -191,3 +191,25 @@ I ran into some problems with the function that replaces a word at a given index
 ```python
 index = int(input("Input an index:\n"))
 ```
+
+- Added the print dictionary in legible form function with no problems run into.
+- Reusing some of the code for scanning and sorting the dictionary from the *print dictionary* function I was able to create the function to find the most common word.
+
+> The code I used in both the *print dictionary*, and *most common word* can be seen below
+
+```python
+sort_list = []
+
+for i in dictionary.values():
+    sort_list.append(i)
+
+sort_list.sort()
+
+nodupe_list = []
+
+nodupe_list.append(sort_list[0])
+
+for i in range (len(sort_list) - 1):
+    if(sort_list[i] != sort_list[i + 1]):
+        nodupe_list.append(sort_list[i + 1])
+```

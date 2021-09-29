@@ -171,4 +171,5 @@ sys.exit("Exiting program.")
 - Added the paragraph input to the start of the program
 - Added the functionality to put the paragraph into a disctionary
 > Doing this I learned another unique feature about python. When compairing letters in python you can directly talk about the letter and not have to use the ascii values of them. In other languages I struggled with using ascii characters to reference letters. This made it a lot easier to make the below `if` condition
+
 `if(((para[i] <= 'Z') and (para[i] >= 'A')) or ((para[i] <= 'z') and (para[i] >= 'a'))): #If character is a letter`

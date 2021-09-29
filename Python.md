@@ -129,3 +129,46 @@ else:
 ***
 
 ### 9/28/2021
+###  Firstly added the menu functionality and tested calling the functions that I will be putting the methods in
+```python
+selection = ''
+while(selection != 'X'):
+
+    selection = input('Make a selection:\n\t\tR: Replace a Word\n\t\tI: Replace a Word at a given index\n\t\tD: Print the Dictionary\n\t\tP: Print the Paragraph\n\t\tC: Print the Most Common Word\n\t\tX: Exit the program\n')
+    selection = selection.upper()
+
+    if selection == 'R':
+
+        old_word = input("Input the word you would like to replace:\n")
+        new_word = input("Input the word you want to use as the replacement:\n")
+        PgFunctions.replace_word(dict, old_word, new_word)
+        
+    elif selection == 'I':
+
+        index = int(input("Input an index:\n"))
+        new_word = input("Input the word you want to use as the replacement:\n")
+        PgFunctions.replace_word_index(dict, index, new_word)
+        
+    elif selection == 'D':
+        PgFunctions.print_dict(dict)
+        
+    elif selection == 'P':
+        PgFunctions.print_para(dict)
+        
+    elif selection == 'C':
+        PgFunctions.common_word(dict)
+        
+    elif selection == 'X':
+        selection = 'X'
+    
+    else:
+        print("Invalid input.")
+
+#exit program
+sys.exit("Exiting program.")
+```
+
+- Added the paragraph input to the start of the program
+- Added the functionality to put the paragraph into a disctionary
+> Doing this I learned another unique feature about python. When compairing letters in python you can directly talk about the letter and not have to use the ascii values of them. In other languages I struggled with using ascii characters to reference letters. This made it a lot easier to make the below `if` condition
+`if(((para[i] <= 'Z') and (para[i] >= 'A')) or ((para[i] <= 'z') and (para[i] >= 'a'))): #If character is a letter`

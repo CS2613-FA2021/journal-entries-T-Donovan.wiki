@@ -251,3 +251,5 @@ with open('Gardens.csv', encoding='utf-8-sig') as csv_file:
 
 csv_file.close()
 ```
+
+- Added the menu with the same design used in previous questions. Along with implementing the add function into it, so users can add gardens tot he list of gardens.

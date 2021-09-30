@@ -2,6 +2,8 @@ Welcome to the Python journal-entries-T-Donovan wiki!
 
 # Week 1
 
+## Question 1
+
 ### 9/15/2021 
 - Watched informational videos on how to use GitHub along with Visual Code to get a better understanding of how to use both applications in unison. [Video Link.](https://www.youtube.com/watch?v=3Tn58KQvWtU)
 
@@ -129,6 +131,9 @@ else:
 ***
 
 ### 9/28/2021
+
+## Question 2
+
 **Firstly added the menu functionality and tested calling the functions that I will be putting the methods in**
 ```python
 selection = ''

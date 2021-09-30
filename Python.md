@@ -224,4 +224,30 @@ for i in range (len(sort_list) - 1):
 - get_prov() - Gets the province abbreviation from the garden ID
 - to_string() - Puts all of the garden variables into a readable comma listed string
 
-> Found out that when casting a variable to a `bool` in python it will default the value to True
+> Found out that when casting a variable to a `bool` in python it will default the value to True. This happened when I cast the sprinkler status to bool when initializing a type garden object.
+
+**I added functionality to make the program read the csv file given. See below**
+
+I used the `encoding='utf-8-sig'` to get rid of the characters being read at the beginning of the list
+
+```python
+garden = []
+
+with open('Gardens.csv', encoding='utf-8-sig') as csv_file:
+    csv_reader = csv.reader(csv_file, delimiter=',')
+
+    for row in csv_reader:
+        temp = Garden(row[0],
+                    row[1],
+                    row[2],
+                    row[3],
+                    row[4],
+                    row[5],
+                    row[6],
+                    row[7],
+                    row[8],
+                    row[9])
+        garden.append(temp)
+
+csv_file.close()
+```

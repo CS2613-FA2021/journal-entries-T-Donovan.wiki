@@ -218,6 +218,9 @@ for i in range (len(sort_list) - 1):
     if(sort_list[i] != sort_list[i + 1]):
         nodupe_list.append(sort_list[i + 1])
 ```
+
+- Added the method to print the paragraph currently in the dictionary
+
 ## Question 3
 - Created a province dictionary with the abbreviations of the provinces as the index
 - Created a dictionary with the zones and their respective costs

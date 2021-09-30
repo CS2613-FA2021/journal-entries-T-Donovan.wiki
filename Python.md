@@ -213,3 +213,13 @@ for i in range (len(sort_list) - 1):
     if(sort_list[i] != sort_list[i + 1]):
         nodupe_list.append(sort_list[i + 1])
 ```
+## Question 3
+- Created a province dictionary with the abbreviations of the provinces as the index
+- Created a dictionary with the zones and their respective costs
+**I decided that making a `class Garden` would be an efficient way of being able to handle all of the gardens and their corresponding attributes. I also added the following methods to this class:**
+- area() - Calculates the area of the garden with the given parameters from the current garden object being called
+- set_cost() - Calculates the cost using the given formulas along with the given percentages and numbers based on the garden that is being called
+- get_prov() - Gets the province abbreviation from the garden ID
+- to_string() - Puts all of the garden variables into a readable comma listed string
+
+> Found out that when casting a variable to a `bool` in python it will default the value to True

@@ -266,10 +266,12 @@ From here I was able to implement the rest of the functions with the only obstac
 
 # Things to note about python as a language:
 
-**This list consists of things that I learned about python as a language while using it for this assignemnt.**
+**This list consists of things that I learned about python as a language while using it for this assignment.**
 
 - Python is a fast language in terms of developing a program. It is easy to set up a base program and work from there.
 
 - This makes the language a good entry point for beginner programmers since you don't have to worry about things like declaring variables or knowing what return types to put on functions. In other languages like Java, this would be necessary to do
 
-- 
+- Another advantage of using python is the countless libraries it has. There is pretty much a library for everything meaning you can accomplish most tasks by referencing premade functions and methods.
+
+-

@@ -234,7 +234,7 @@ for i in range (len(sort_list) - 1):
 
 > Found out that when casting a variable to a `bool` in python it will default the value to True. This happened when I cast the sprinkler status to bool when initializing a type garden object.
 
-**I added functionality to make the program read the csv file given. See below**
+**I added functionality to make the program read the CSV file given. See below**
 
 I used the `encoding='utf-8-sig'` to get rid of the characters being read at the beginning of the list
 
@@ -260,4 +260,16 @@ with open('Gardens.csv', encoding='utf-8-sig') as csv_file:
 csv_file.close()
 ```
 
-- Added the menu with the same design used in previous questions. Along with implementing the add function into it, so users can add gardens tot he list of gardens.
+- Added the menu with the same design used in previous questions. Along with implementing the add function into it, so users can add gardens to the list of gardens.
+
+From here I was able to implement the rest of the functions with the only obstacles being the occasional logic error I would run into but a quick fix.
+
+# Things to note about python as a language:
+
+**This list consists of things that I learned about python as a language while using it for this assignemnt.**
+
+- Python is a fast language in terms of developing a program. It is easy to set up a base program and work from there.
+
+- This makes the language a good entry point for beginner programmers since you don't have to worry about things like declaring variables or knowing what return types to put on functions. In other languages like Java, this would be necessary to do
+
+- 

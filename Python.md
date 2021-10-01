@@ -274,4 +274,4 @@ From here I was able to implement the rest of the functions with the only obstac
 
 - Another advantage of using python is the countless libraries it has. There is pretty much a library for everything meaning you can accomplish most tasks by referencing premade functions and methods.
 
--
+- The readability of the language is also different than most languages. For things like how java uses brackets to determine where code goes under a function, and this can lead to people adopting their own style to formation their code. Python does it with tabs therefore with different people it is still roughly in the same format.

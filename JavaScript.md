@@ -19,3 +19,5 @@ let person = {
     age: 21
 }
 ```
+
+Made a basic loop using 

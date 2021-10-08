@@ -113,5 +113,5 @@ for (let i = 0; i < userSelection.length; i++) {
 
 - Start making the menu functionality with the actual methods in the classes I have made
 
-
+- Possibly put the dog classes in their corresponding .js files
 

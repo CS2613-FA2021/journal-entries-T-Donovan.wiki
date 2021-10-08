@@ -20,4 +20,96 @@ let person = {
 }
 ```
 
-Made a basic loop using 
+**Implemented a few classes and functions into Kennel.js:**
+
+Compared to Python Question 1 I have written the following more efficiently and reduced the amount of if/else if/else statements.
+
+- AddDog function:
+
+```JavaScript
+addDog(name, weight, days, age) {
+
+    let dog = new BigDog(name, weight, days, age)
+
+    if (weight < 10) dog = new SmallDog(name, weight, days)
+
+    this.dogList.push(dog)
+}
+```
+
+- removeDog function:
+
+```JavaScript
+removeDog(name) {
+
+    let index = this.dogList.findIndex(dog => dog.name == name)
+
+    if (index < 0) {
+        this.dogList.splice(index, 1)
+        console.log(name + ' was removed successfully!')
+        return
+    }
+    
+    console.log('List did not contain ' + name)
+}
+```
+
+**Made the classes and constructors for the dogs and their types (small dogs and big dogs):**
+
+> Note that the following classes do have methods inside of them, but here I am only displaying the classes with the constructors themselves
+
+```JavaScript
+class Dog {
+    constructor(name, weight, days) {
+        this.name = name
+        this.weight = weight
+        this.days = days
+    }
+}
+
+class SmallDog extends Dog {
+
+}
+
+class BigDog extends Dog {
+    constructor(name, weight, days, age) {
+        super(name, weight, days)
+        this.age = age
+    }
+}
+```
+
+**Instead of a while loop with a bunch of if statements like my previous assignment I am now using a switch statement:**
+
+```JavaScript
+let selection = userSelection[0]
+
+for (let i = 0; i < userSelection.length; i++) {
+
+    console.log('Make A Selection: Add a Dog (A), Remove a Dog (R), Print Kennel List (P), Exit Program (X)\n' + userSelection[i])
+
+    while (selection != 'X') {
+
+        switch (selection) {
+            case A:
+
+                break;
+            case R:
+
+                break;
+            case P:
+
+                break;
+            default:
+                console.log('Invalid Input.\n')
+        }
+    }
+}
+```
+
+### Current Plans:
+
+- 
+
+
+

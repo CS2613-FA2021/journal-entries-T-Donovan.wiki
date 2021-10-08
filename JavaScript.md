@@ -109,7 +109,9 @@ for (let i = 0; i < userSelection.length; i++) {
 
 ### Current Plans:
 
-- 
+- Implement a print method in the Kennel class
+
+- Start making the menu functionality with the actual methods in the classes I have made
 
 
 

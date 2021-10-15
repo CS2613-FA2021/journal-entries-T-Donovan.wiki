@@ -115,3 +115,101 @@ for (let i = 0; i < userSelection.length; i++) {
 
 - Possibly put the dog classes in their corresponding .js files
 
+### 10/14/2021
+
+- Added `getCost` and `printDog` methods to `Kennel` class.
+
+```JavaScript
+getCost() {
+    let cost = this.dogList[this.dogList.length - 1].cost()
+    cost = cost.toFixed(2);
+    console.log("You owe: $" + cost + '\n')
+}
+
+printDog() {
+    for(let i = 0; i < this.dogList.length; i++){
+        console.log(this.dogList[i].toString())
+    }
+}
+```
+
+- Found out the error I kept running into was caused by my switch statement not referring to the correct variable.
+
+Changed from `selection` to `userSelection[i]`. This error was from previous early version testing.
+
+- Added functionality into the menu cases so it can take input and run methods accordingly
+
+```JavaScript
+for (let i = 0; i < userSelection.length; i++) {
+    
+    console.log('Make A Selection: Add a Dog (A), Remove a Dog (R), Print Kennel List (P), Exit Program (X)\n' + userSelection[i])
+    
+    if (userSelection[i] == 'X') {
+        console.log("Exiting program\n")
+        return
+    }
+    switch (userSelection[i]) {
+        case 'A':
+
+            if(!dogInput[i]) {
+                console.log('No more dog inputs\n')
+                break
+            }
+            let temp = dogInput[i].split(",")
+
+            let name = temp[0]
+            let weight = temp[1]
+            let days = temp[2]
+            
+            let senior = false
+
+            if (weight >= 10) {
+
+                let age_num = ageInput[ageCount]
+                ageCount++
+
+                if (age_num > 9) {
+                    senior = true
+                }
+            }
+
+            if (weight >= 10) {
+                if (kennel.currentUnits + kennel.bigDog > 15) {
+                    console.log("Sorry, there is not enough room in the kennel")
+                }
+                else {
+                    kennel.addDog(name, weight, days, senior)
+                    console.log(name + " was added successfully!")
+                    kennel.currentUnits += kennel.bigDog
+                    kennel.getCost()
+                }
+            }
+            else {
+                if (kennel.currentUnits + kennel.smallDog > 15) {
+                    console.log("Sorry, there is not enough room in the kennel")
+                }
+                else {
+                    kennel.addDog(name, weight, days, senior)
+                    console.log(name + " was added successfully!")
+                    kennel.currentUnits += kennel.smallDog
+                    kennel.getCost()
+                }
+            }
+
+            break;
+        case 'R':
+            //console.log('name: ' + name)
+            let x = dogInput[i]
+            kennel.removeDog(x)
+            break;
+        case 'P':
+            kennel.printDog()
+            break;
+        default:
+            console.log('Invalid Input.\n')
+    }
+
+}
+```
+
+- 

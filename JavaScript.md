@@ -222,7 +222,62 @@ ToDo:
 
 ### 10/21/2021
 
+- Created the Synchronous function easily by using a nested `for` loop
 
+- Learned how to implement a timer with the `consol.time` and `console.timeEnd` commands
 
+```JavaScript
+let Synctotal = 0
 
+console.time('Sync Time')
+for (let i = 0; i < matrix.length; i++) {
+    for (let j = 0; j < matrix[i].length; j++) {
+        Synctotal += matrix[i][j]
+    }
+}
 
+console.log("Sync Total: " + Synctotal)
+console.timeEnd('Sync Time')
+```
+
+- For the Asynchronous function, I decided I wanted the program to continue to add the elements on each row together to get a total for each row then to add those total values to each other to get the value of the matrix.
+
+```JavaScript
+function sumRow(row) {
+    return new Promise((resolve, reject) => {
+
+        let sum = 0
+
+        for (let j = 0; j < row.length; j++) {
+            sum += row[j]
+        }
+
+        resolve(sum)
+    })
+
+}
+
+async function sumMatrix(mtrx) {
+
+    let Asynctotal = 0
+
+    for (let i = 0; i < mtrx.length; i++) {
+        Asynctotal += await Promise.resolve(sumRow(mtrx[i]))
+    }
+    console.log("ASync Total: " + Asynctotal)
+    console.timeEnd('ASync Time')
+}
+
+console.time('ASync Time')
+sumMatrix(matrix);
+```
+
+## Question 3
+
+- Learned and made an account to get access to the API for the IMDb movies
+
+To Do:
+
+- Learn how to make a search for just a specific movie and not all movies containing searched keywords.
+
+- Make calculate similarity function

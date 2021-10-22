@@ -215,3 +215,14 @@ for (let i = 0; i < userSelection.length; i++) {
 ToDo:
 
 - Put various consol.log statements through the program to make sure it is operating correctly
+
+# Week 2
+
+## Question 2
+
+### 10/21/2021
+
+
+
+
+

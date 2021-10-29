@@ -432,4 +432,25 @@ var rl = readLine.createInterface({
 });
 ```
 
-- 
+- From here I was able to make my first question function, this function is well commented to understand what is going on, because as I have realized, it is easy to get lost in the steps of it
+
+```JavaScript
+//Finds the movie/series by title
+const question = (i) => {
+    return new Promise((resolve, reject) => {
+        rl.question(`Enter movie ${i + 1}: `, (answer) => { //get movie name from user
+            IMDbFunctions.getTitle(answer).then(data => {
+                if (!data.results) { //do this if no results are found from their given movie name
+                    console.log('no results found');
+                    return //stop function
+                }
+
+                let id = data.results[0].id.split('/') //split off movie id
+                let titleName = data.results[0].title //title name is the first in split data results
+                let title = new Title(id[2], titleName) //store retrieved data in Title object
+                resolve(title) //resolve the title object made above
+            })
+        })
+    })
+}
+```

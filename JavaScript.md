@@ -413,4 +413,23 @@ async function getName(id){
 }
 ```
 
-These were all exported with one line at the bottom of the code `export default {getTitle, getCast, getBday, getName}`
+- These were all exported with one line at the bottom of the code `export default {getTitle, getCast, getBday, getName}`
+
+- To start the IMDbdriver file I made the necessary imports and defined read line
+
+```JavaScript
+import IMDbFunctions from './IMDbFunction.js'
+import Title from './Title.js'
+import Cast from './Cast.js'
+import readLine from 'readline'
+
+var titles = []
+var matchList = []
+
+var rl = readLine.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+```
+
+- 

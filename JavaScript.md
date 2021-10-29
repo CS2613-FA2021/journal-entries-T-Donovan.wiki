@@ -272,12 +272,136 @@ console.time('ASync Time')
 sumMatrix(matrix);
 ```
 
+# Week 3
+
 ## Question 3
 
-- Learned and made an account to get access to the API for the IMDb movies
+- Made an account to get access to the API for the IMDb movies
 
-To Do:
+- Made classes for both Title and Cast
 
-- Learn how to make a search for just a specific movie and not all movies containing searched keywords.
+```JavaScript
+export default class Title {
 
-- Make calculate similarity function
+    constructor(id, title) {
+        this.id = id
+        this.title = title
+        this.castMbrs = []
+    }
+
+    calcCastSim(title) {
+
+    }
+
+}
+```
+
+```JavaScript
+export default class Cast {
+    constructor(id) {
+        this.id = id
+        this.name = null
+        this.birthdayMatch = false
+    }
+
+    setBirthMatch(){
+        this.birthdayMatch = true
+    }
+}
+```
+
+- For this question, I decided I wanted to use node-fetch which requires a package.json as seen below
+
+```JavaScript
+{
+  "name": "q3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "Cast.js",
+  "type": "module",
+  "dependencies": {
+    "node-fetch": "^3.0.0",
+    "xmlhttprequest": "^1.8.0"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}
+
+```
+
+- With this set up I was able to make the first function for IMDbFunction.js which was getTitle.
+
+- I also have these constants and a replaceSpace function set up at the top of the IMDbFunction file
+
+```JavaScript
+import fetch from 'node-fetch'
+
+const key = "insert key here"
+
+const options = {
+    "method": "GET",
+    "hostname": "imdb8.p.rapidapi.com",
+    "port": null,
+    "path": null,
+    "headers": {
+        "x-rapidapi-host": "imdb8.p.rapidapi.com",
+        "x-rapidapi-key": key,
+        "useQueryString": true,
+        "Accept": "application/json"
+    }
+}
+
+function replaceSpaces(movieName) {
+    var copyMovie = movieName.replace("", "");
+    var newName = movieName.replace(" ", "%20");
+    while (newName !== copyMovie) {
+        copyMovie = newName;
+        newName = newName.replace(" ", "%20");
+    }
+    return newName;
+};
+```
+
+**getTitle() Function:**
+
+```JavaScript
+async function getTitle(input){
+
+    options.path = "/title/find?q=" + replaceSpaces(input)
+    
+    const response = await fetch('https://' + options.hostname + options.path, options)
+    return response.json()
+
+}
+```
+
+- With the getTile function in place it was pretty easy to follow up and make a getCast, getName, and getBday function as well because it only really required an options.path change.
+
+```Java Script
+async function getCast(titleid){
+
+    options.path = "/title/get-top-cast?tconst=" + titleid
+
+    const response = await fetch('https://' + options.hostname + options.path, options)
+    return response.json()
+
+}
+
+async function getBday(date){
+
+    let month = +(date.split(" ")[0]) // splice date input to get month
+    let day = +(date.split(" ")[1]) // splice date input to get day
+
+    options.path = "/actors/list-born-today?month=" + month + "&day=" + day
+        
+    const response = await fetch('https://' + options.hostname + options.path, options)
+    return response.json()
+
+}
+```
+
+- 

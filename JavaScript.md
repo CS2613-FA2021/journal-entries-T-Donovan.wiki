@@ -402,6 +402,15 @@ async function getBday(date){
     return response.json()
 
 }
+
+async function getName(id){
+
+    options.path = "/actors/get-bio?nconst=" + id
+        
+    const response = await fetch('https://' + options.hostname + options.path, options)
+    return response.json()
+
+}
 ```
 
-- 
+These were all exported with one line at the bottom of the code `export default {getTitle, getCast, getBday, getName}`

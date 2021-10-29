@@ -455,4 +455,108 @@ const question = (i) => {
 }
 ```
 
-- 
+- Added the main loop as an Asynchronous function
+
+```JavaScript
+(async function () {
+    for (let i = 0; i < 3; i++) {
+        await question(i).then((title) => {
+            titles.push(title) // store title object in titles array
+        })
+
+        await IMDbFunctions.getCast(titles[i].id).then(data => {
+            for (const element of data) {
+                let cast = new Cast(element)
+                titles[i].castMbrs.push(cast)
+            }
+        })
+
+    }
+
+    //same birthday checker
+    await question2().then(async (bdayActors) => {
+
+        //appending cast members of all movies to one list
+        for (const t of titles) {
+            for (const c of t.castMbrs) {
+                matchList.push(c)
+            }
+        }
+
+        let count = 0
+
+        for (const a of bdayActors) {
+            for (const m of matchList) {
+                if (m.id == a) {
+                    if (count == 0) {
+                        console.log("\nFrom these casts, you share birthdays with: ")
+                    }
+                    m.setBirthMatch()
+                    let splitId = m.id.split("/")
+                    await IMDbFunctions.getName(splitId[2]).then((data) => {
+                        console.log(data.realName + "\n")
+                    })
+                    count++
+                    break
+                }
+            }
+
+            if (count >= 3) {
+                break
+            }
+        }
+
+        if (count <= 0) {
+            console.log("You do not share a birthday with anyone in these casts")
+        }
+    })
+
+    rl.close()
+
+})()//start of program
+```
+
+- Added the similarity calculator functionality to `class Title`
+
+```JavaScript
+export default class Title {
+
+    constructor(id, title) {
+        this.id = id
+        this.title = title
+        this.castMbrs = []
+    }
+
+    calcCastSim(title) {
+
+        console.log('\nComparing 1: ' + this.title + ', to 2: ' + title.title)
+        let count = 0
+        for(const el of this.castMbrs){
+            for(const e of title.castMbrs){
+                if(el.id === e.id) count++
+            }
+        }
+        let score = Math.round(100 * count / this.castMbrs.length)
+        console.log("Similarity Score: " + score)
+        return score
+    }
+
+}
+```
+
+- Using the finished `calcCastSim()` function I am able to now compare the inputted titles
+
+> This was implemented below the `rl.close()` line in the previous main loop of the program
+
+```JavaScript
+    //Cast similarity score calculations
+    let total = titles[0].calcCastSim(titles[1])
+    total += titles[0].calcCastSim(titles[2])
+    total += titles[1].calcCastSim(titles[2])
+
+    console.log("\nComparing 1: " + titles[0].title + ", to 2: " + titles[1].title + ", to 3: " + titles[2].title)
+    console.log("Similarity Score: " + total/3 + "\n")
+```
+
+**This concludes the JavaScript Assignment**
+

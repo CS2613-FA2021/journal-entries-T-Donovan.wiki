@@ -1,1 +1,29 @@
 # Question 1
+
+## The rabbit hole of things I'd need to learn
+
+### Learn how to make a list
+- From the question description, I determined that I would need a list of the colours specified so I made one.
+
+```Racket
+(define a (list "red" "Orange" "Yellow" "Green" "Blue" "Purple"))
+```
+
+### How does recursion work in Racket?
+- In previous classes, I was told that Racket uses recursion to loop, and knowing that I would need to loop around this list of colours I would have to find a method of doing so.
+
+- I learned that most people when needing to go through a list using the `(rest lst)` function where it returns the list passed to it without the very first item. 
+
+### How do I check for conditions?
+
+From this, I determined that I would need a way to end the recursion, so I decided I would check if the list was empty. However, I don't know how to check for conditions.
+
+- In racket checking conditions goes like this:
+
+```Racket
+(cond
+   [(empty? lst) (void)]
+   [else (print (circle 20 "solid" (first lst)))
+         (Rainbow (rest last))])
+```
+

@@ -50,6 +50,8 @@ Combining these together I got:
 
 # Question 2
 
+The algorithm used is one where you take the first number in a list of numbers and compare it to all the other numbers in that list. From there It will remove the other numbers based on their divisibility, which makes the list of primes.
+
 ## Is Divisible? function
 
 - This function takes two parameters and checks if one is divisible by the other
@@ -100,3 +102,57 @@ This is the function that is called to make the list of prime numbers. By using 
             (append create-list (list n)) ;if its not evenly divisable, add it to the prime list
                   create-list))))
 ```
+
+# Question 3
+
+- Most of the code in the solution to this question was taken from the Q3 helper file.
+
+## My changes to the functions
+
+- In this function, I changed the parameters to be the values the operation was going to be on. Meaning there are now two parameters.
+
+```Racket
+(define (entry-frames x y)
+  (add1 (- (string->number y) (string->number x)))
+  )
+```
+
+- Because of these changes I had made in the previous function, the recursive function ended up like this.
+
+This function starts from the front of the list and then moves through the rest of the list recursively. The acc value is the total of whast it has added up so far. Then when the list is empty it returns the acc value.
+
+```Racket
+(define (count-frames xexpr)
+  (define (count-frames-helper lst acc)
+    (cond
+      [(empty? lst) acc]
+      [else
+       (define a (list-ref lst 0))
+       (define b (se-path* '(entry #:in) a))
+       (define c (se-path* '(entry #:out) a))
+       (count-frames-helper (rest lst) (+ acc (entry-frames b c)))]
+     )
+   )
+  
+  (count-frames-helper (se-path*/list '(playlist) xexpr) 0)
+)
+```
+
+## The following code is from the RQ3 help file
+
+```Racket
+; Loads the data and converts it to an X-expr
+(define (load-xexpr path)
+ (define cleaner (eliminate-whitespace '(property) not))
+ (xml->xexpr (cleaner (document-element (read-xml/document (open-input-file path))))))
+
+;;Binds test1 to the X-expr.
+(define test1 (load-xexpr "test1.xml"))
+(define test2 (load-xexpr "test2.xml"))
+
+; Function calls below
+
+(define entries1 (se-path*/list '(playlist) test1))
+(define entries2 (se-path*/list '(playlist) test2))
+```
+

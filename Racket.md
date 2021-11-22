@@ -85,3 +85,18 @@ This function is pretty self-explanatory. It drops the number from the list if i
 )
 ```
 
+## prime function
+
+This is the function that is called to make the list of prime numbers. By using the other functions it is able to do this.
+
+> The comments should give an explanation as to what is happening
+
+```Racket
+(define (primes n)
+  (if (= n 2) (list 2) ;if inputted number is 2 the list of primes is 2
+  (local
+    [(define create-list (primes (sub1 n)))] ;subtract one
+        (if (drop-divisible n create-list) ;check if the number is divisable
+            (append create-list (list n)) ;if its not evenly divisable, add it to the prime list
+                  create-list))))
+```

@@ -68,3 +68,20 @@ The purpose of this function is to return whether or not a number will be added 
    )
 ) 
 ```
+
+## Drop Divisible Function
+
+This function is pretty self-explanatory. It drops the number from the list if it is divisible.
+
+> The functions comments should explain what each line is doing
+
+```Racket
+(define (drop-divisible number lst)
+  (cond
+    [(empty? lst) true] ; if the list is empty return true
+    [(is-div number (first lst)) false] ; checking if the first element in the list is divisable
+    [ else (drop-divisible number (rest lst))] ; recurse with the rest of the list till it is empty
+   )
+)
+```
+

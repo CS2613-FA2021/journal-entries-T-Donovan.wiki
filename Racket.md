@@ -56,6 +56,8 @@ Combining these together I got:
 
 > The comments should explain well how it works
 
+The purpose of this function is to return whether or not a number will be added to the list of prime numbers.
+
 ```Racket
 ; Takes 2 numbers as parameters. Returns True if x % y = 0 or False otherwise
 

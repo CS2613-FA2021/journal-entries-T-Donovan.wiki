@@ -20,7 +20,7 @@ From this, I determined that I would need a way to end the recursion, so I decid
 
 - In racket checking conditions goes like this:
 
-> This Code specifically checks if a list is empty, and if the list is empty then it returns a void
+> This Code specifically checks if a list is empty, and if the list is empty then it returns void
 
 ```Racket
 (define (is-empty lst)

@@ -47,3 +47,22 @@ Combining these together I got:
 
 (Rainbow a)
 ```
+
+# Question 2
+
+## Is Divisible? function
+
+- This function takes two parameters and checks if one is divisible by the other
+
+> The comments should explain well how it works
+
+```Racket
+; Takes 2 numbers as parameters. Returns True if x % y = 0 or False otherwise
+
+(define (is-div x y)
+  (cond
+    [(zero? (remainder x y)) #t] ; If remainder is zero return a true
+    [(positive? (remainder x y)) #f] ; if remainder is not zero (positive) return false
+   )
+) 
+```

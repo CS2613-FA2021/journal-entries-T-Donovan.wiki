@@ -156,3 +156,91 @@ This function starts from the front of the list and then moves through the rest 
 (define entries2 (se-path*/list '(playlist) test2))
 ```
 
+# Syntax
+
+- All mathematical operations follow a version of polish notation with the operator preceding the operands
+
+`(+ 5 4)    (/ 2 2)   (+ (* 8 7 ) 3)`
+
+Essentially the whole language is built around polish notation.
+
+- Variables are defined using the same syntax as defining functions has expected types such as int, string, list but can also have images such as circles and squares assigned to variables 
+
+- Variables are set using the syntax (define n 2) 
+- Variables can be reassigned using the set! command List can be appended to using the cons command this means that to reasign a list with an append value you can use the syntax 
+`(set! a (cons newval a))`
+
+
+## Functions
+
+- created using the syntax
+
+`(define (primes n)`
+
+- Called using the syntax
+
+`(primes 12)`
+
+- It uses the first opening brace to show the beginning of the function all the way to the matching brace to show the end
+
+- Does not have a return method but instead returns the last value in the function, for example:
+
+`((define (test x) (x*2))`
+
+# Supported Paradigms
+
+- Reflective Programming
+
+- Imperative Programming
+
+- Logical Programming
+
+- Functional Programming
+
+- Object-Oriented Programming
+
+- Meta Programming
+
+- Modular Paradigm
+
+Rackets problems are mostly handled in functional programming.
+Pure functions are: 
+
+- Easier to test
+- Functional programming leads to fewer bugs
+- Recursion is simpler, but it is difficult to implement both new operations and new types.
+
+Racket can:
+- Pass a class to a function
+- Return a class from a method
+- Store one in a data structure, and also retrieve it from that structure.
+
+Metaprogramming enables the debugging program to be separate from the source program. This protects the source program as well as, allows the user to interact with the debugging interface.
+
+# Data Structures & Libraries
+
+- Racket has a good amount of data structures that have their benefits for different types of tasks.
+
+- Hash tables, vectors and structure types are mutable and immutable. If it is not required for the structure to be mutable, it is recommended for the structure to be initialized as an immutable structure as Racket optimizes immutable structures better for speed.
+
+- A growable vector is a vector whose length can change over time 
+
+- Racket has Maps, Dictionaries and Hashes data structures built-in, 
+
+# Under The Hood
+
+- Racket uses Scheme which uses Lisp.
+
+- Lisp is based on mathematics and based on functional programming.
+
+- Racket syntax can be modified to make it into its own version of a programming language.
+
+- You can define new functions to extend the language.
+
+- It is also extendable with plugins.
+
+- You can edit source files with DrRacket. 
+
+- DrRacket is Racket’s GUI code editor.
+
+- You can also use a generic text editor, But DrRacket lets you immediately run your code and see if it is functional.

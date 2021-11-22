@@ -28,3 +28,5 @@ From this, I determined that I would need a way to end the recursion, so I decid
        [(empty? lst) (void)]
        )
 ```
+
+Combining these togeher I got:

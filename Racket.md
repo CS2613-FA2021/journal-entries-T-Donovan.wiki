@@ -20,10 +20,11 @@ From this, I determined that I would need a way to end the recursion, so I decid
 
 - In racket checking conditions goes like this:
 
-```Racket
-(cond
-   [(empty? lst) (void)]
-   [else (print (circle 20 "solid" (first lst)))
-         (Rainbow (rest last))])
-```
+> This Code specifically checks if a list is empty, and if the list is empty then it returns a void
 
+```Racket
+(define (is-empty lst)
+    (cond
+       [(empty? lst) (void)]
+       )
+```

@@ -29,4 +29,21 @@ From this, I determined that I would need a way to end the recursion, so I decid
        )
 ```
 
-Combining these togeher I got:
+Combining these together I got:
+
+```Racket
+#lang slideshow
+(require 2htdp/image)
+
+;(circle 20 "solid" "blue")
+
+(define a (list "red" "Orange" "Yellow" "Green" "Blue" "Purple"))
+
+(define (Rainbow lst)
+  (cond
+   [(empty? lst) (void)]
+   [else (print (circle 20 "solid" (first lst)))
+         (Rainbow (rest lst))]))
+
+(Rainbow a)
+```

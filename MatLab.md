@@ -101,3 +101,43 @@ fprintf("The minimum error is %8.3f for line %s for file %s\n\n", m,line(i,1:18)
 
 ## Question 3
 
+The following algorithm used to approach the solution for this problem is a variant of the k Nearest Neighbour (kNN) algorithm.
+
+- Using a random number generator I assigned the values into a matrix.
+
+```MATLAB
+a = readtable('iris.dat');
+
+c.flower = categorical(a.Var5);
+c.flower = renamecats(c.flower,{'Iris-setosa','Iris-versicolor','Iris-virginica'},{'1','2','3'});
+
+%scatter(a.Var3,a.Var4,[],c.flower,'filled');
+
+r = round(1 + rand(5,1)*149);
+r = sort(r,1,'descend');
+
+t = a(r(1),:);
+for n = 2:5
+    t = [t;a(r(n),:)];
+end
+```
+
+- Next, I removed the unnecessary values from the file read in (Stored in the variable "a")
+
+```MATLAB
+for n = 1:5
+    a([r(n)],:) = [];
+end
+```
+
+- I then did the calculations and the nearest values to the random point given
+
+```MATLAB
+a.t1 = sqrt((t.Var3(1) - a.Var3).^2 + (t.Var4(1) - a.Var4).^2);
+a.t2 = sqrt((t.Var3(2) - a.Var3).^2 + (t.Var4(2) - a.Var4).^2);
+a.t3 = sqrt((t.Var3(3) - a.Var3).^2 + (t.Var4(3) - a.Var4).^2);
+a.t4 = sqrt((t.Var3(4) - a.Var3).^2 + (t.Var4(4) - a.Var4).^2);
+a.t5 = sqrt((t.Var3(5) - a.Var3).^2 + (t.Var4(5) - a.Var4).^2);
+```
+
+- 

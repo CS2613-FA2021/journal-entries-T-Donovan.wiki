@@ -100,3 +100,4 @@ fprintf("The minimum error is %8.3f for line %s for file %s\n\n", m,line(i,1:18)
 ```
 
 ## Question 3
+

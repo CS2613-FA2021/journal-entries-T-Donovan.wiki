@@ -140,4 +140,22 @@ a.t4 = sqrt((t.Var3(4) - a.Var3).^2 + (t.Var4(4) - a.Var4).^2);
 a.t5 = sqrt((t.Var3(5) - a.Var3).^2 + (t.Var4(5) - a.Var4).^2);
 ```
 
-- 
+- The next step of my process is to loop through and check what iris type is the most common for that plotted point
+
+```MATLAB
+test = ['t1';'t2';'t3';'t4';'t5'];
+
+cnt = 0;
+
+for n = 1:5
+    a = sortrows(a,test(n,1:2),'ascend');
+    [s,~,j]=unique(a.Var5(1:5));
+    fprintf("Test %d type is %s\n",n,t.Var5{n});
+    fprintf("Most frequent nearest neighbour is %s\n",s{mode(j)});
+    if strcmp(t.Var5{n},s{mode(j)}) == 0
+        cnt = cnt + 1;
+        fprintf("***** Mismatch *****\n");
+    end
+end
+```
+

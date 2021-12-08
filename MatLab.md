@@ -53,7 +53,7 @@ end
 
 ## Question 2
 
-- My first step from this question was making the base graph for the plots I was going to make. I realized that the x and y limits would have to differ for each graph, and each graph was read from a different csv file. Therefore when making the function I made the filename and x and y limits to the graph parametors.
+- My first step from this question was making the base graph for the plots I was going to make. I realized that the x and y limits would have to differ for each graph, and each graph was read from a different CSV file. Therefore when making the function I made the filename and x and y limits to the graph parameters.
 
 ```MATLAB
 function drawGraph(fileName,x,y)
@@ -64,7 +64,7 @@ xlim([0 30]);
 end
 ```
 
-- Each curve is essentially the same but with a different set of values, so I will just be showing the code for the first curve and any seccessive curves can be assumed with their set of values.
+- Each curve is essentially the same but with a different set of values, so I will just be showing the code for the first curve and any successive curves can be assumed with their set of values.
 
 > The comments will describe the steps taken
 
@@ -79,13 +79,13 @@ yf = f.p1*x1.^2 + f.p2*x + f.p3; % quadratic formula to find the actual value to
 error = sum(abs(yf-y1)); % calculating amount of error
 ```
 
-- Note that each successive curve added to a error matirx that i was making to keep track of all of the calcualted errors. `error = [error;sum(abs(yf-y1))];`
+- Note that each successive curve added to an error matrix that I was making to keep track of all of the calculated errors. `error = [error;sum(abs(yf-y1))];`
 
-### Graph formating and legend
+### Graph formatting and legend
 
-- The following code is self explanitory, it gives things like the title and legend proper names and colors for the curves.
+- The following code is self-explanatory, it gives things like the title and legend proper names and colours for the curves.
 
-> This also provides the output statements which I ahve done with the `fprintf` function
+> This also provides the output statements which I have done with the `fprintf` function
 
 ```MATLAB
 title('Fitting Curves to Data From Given File');

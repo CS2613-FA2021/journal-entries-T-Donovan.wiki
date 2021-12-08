@@ -218,3 +218,11 @@ Outputs 5,4,3,2,1,0
 - Matrices are mostly used by Matlab, A matrix is basically a 2-D array where the elements are arranged in rows and columns. Arrays are of 2 types and are described in the table. Structure array is a data type that groups related data using fields. Vector is a 1-D array of numbers.
 
 - A block library is a collection of blocks that we can use from the built-in Simulink libraries. We can also make our own custom libraries for instances of blocks that we make. Matlab on its own has a large number of libraries which are called Add-On Toolboxes. Some examples are Curve Fitting Toolbox, Statistics & Machine Learning Toolbox and Mapping Toolbox
+
+### Cell Array
+
+-  An array that has cells that can store any data type. This can be incredibly useful when we want to store nontabular data and want to access the data using a numeric index.
+
+### Multidimensional Array
+
+- They are an extension of 2-D arrays as they have more than 2 dimensions

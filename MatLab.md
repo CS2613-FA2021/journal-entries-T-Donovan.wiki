@@ -51,7 +51,7 @@ hold off
 end
 ```
 
-## Question 2
+# Question 2
 
 - My first step from this question was making the base graph for the plots I was going to make. I realized that the x and y limits would have to differ for each graph, and each graph was read from a different CSV file. Therefore when making the function I made the filename and x and y limits to the graph parameters.
 
@@ -159,3 +159,62 @@ for n = 1:5
 end
 ```
 
+Next, I calculate the percent error for the points that were chosen and then print the results
+
+```MATLAB
+acc = ((5 - cnt)/5)*100;
+
+fprintf("The accuracy is %8.2f%%\n",acc);
+```
+
+# Syntax
+
+- Heavy use of the end command to match if, for, function, and other control statements makes for nesting to be very easy to understand
+
+- Most math equations come just seem to work without imports or special ways, such as "^2" for exponent and abs() for absolute
+
+- Uses 1 as the base index which can be confusing as no other language uses this for loops
+
+- For loops that have a slightly different syntax than expected relies on the end command following syntax like
+
+```MATLAB
+for i = 0:5
+end
+```
+
+Which outputs 0,1,2,3,4,5 so 6 values
+
+- Can change the step value by setting a value in the middle of the range
+
+```MATLAB
+for i = 0:-1:5
+end
+```
+
+Outputs 5,4,3,2,1,0
+
+### plots
+
+- Plots are built using the plot function
+
+- Many different types of plots are supported
+
+- Many plots can be combined into one using the `hold` command
+
+# Under The Hood
+
+- Matlab was originally designed to provide an interface to standard Linear Algebra libraries such as LINPACK/EISPACK. Today it's LAPACK. For other algorithms, they provide the references to which specific algorithm was used.
+
+- Struct arrays and Cells are arrays of pointers pointing to objects in memory. These blocks may or may not be contiguous. Growing one of these still copies data, but only the pointer array. The pointed elements can end up anywhere.
+
+- Functions are copied on write. There is no pass-by-reference, at all, and never will be (The person that gave the information to this was talking with one of the MATLAB engineers).
+
+- An array is a contiguous block of memory. Resizing an array means allocating a completely new block of memory and copying the old over.
+
+# Data Structures & Library
+
+- MATrix LABoratory or commonly known as MATLAB is a proprietary multi-paradigm program language and a numeric computing environment. MATLAB has a good variety of data structures, especially with arrays and matrices.
+
+- Matrices are mostly used by Matlab, A matrix is basically a 2-D array where the elements are arranged in rows and columns. Arrays are of 2 types and are described in the table. Structure array is a data type that groups related data using fields. Vector is a 1-D array of numbers.
+
+- A block library is a collection of blocks that we can use from the built-in Simulink libraries. We can also make our own custom libraries for instances of blocks that we make. Matlab on its own has a large number of libraries which are called Add-On Toolboxes. Some examples are Curve Fitting Toolbox, Statistics & Machine Learning Toolbox and Mapping Toolbox

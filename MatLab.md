@@ -53,3 +53,50 @@ end
 
 ## Question 2
 
+- My first step from this question was making the base graph for the plots I was going to make. I realized that the x and y limits would have to differ for each graph, and each graph was read from a different csv file. Therefore when making the function I made the filename and x and y limits to the graph parametors.
+
+```MATLAB
+function drawGraph(fileName,x,y)
+data = csvread(fileName);
+scatter(data(:,1),data(:,2));
+ylim([x y]);
+xlim([0 30]);
+end
+```
+
+- Each curve is essentially the same but with a different set of values, so I will just be showing the code for the first curve and any seccessive curves can be assumed with their set of values.
+
+> The comments will describe the steps taken
+
+```MATLAB
+hold on
+%First Curve
+f = fit(data(6:25,1),data(6:25,2),'poly2'); %using only the values of 6-25 for the plots to make the curve
+plot(f,'--'); %plot a dashed line
+x1 = data(1:5,1); % x values of unused points for the curves
+y1 = data(1:5,2); % y vaLUES OF unused points for the graph
+yf = f.p1*x1.^2 + f.p2*x + f.p3; % quadratic formula to find the actual value to compare too
+error = sum(abs(yf-y1)); % calculating amount of error
+```
+
+- Note that each successive curve added to a error matirx that i was making to keep track of all of the calcualted errors. `error = [error;sum(abs(yf-y1))];`
+
+### Graph formating and legend
+
+- The following code is self explanitory, it gives things like the title and legend proper names and colors for the curves.
+
+> This also provides the output statements which I ahve done with the `fprintf` function
+
+```MATLAB
+title('Fitting Curves to Data From Given File');
+xlabel('x');
+ylabel('f(x) = y');
+legend('Given Points','Curve 6-25','Curve 1-5 & 11-25','Curve 1-10 & 16-25','Curve 1-15 & 21-25','Curve 1-20','location','southeast');
+hold off
+
+line = ['Curve 6-25        ';'Curve 1-5 & 11-25 ';'Curve 1-10 & 16-25';'Curve 1-15 & 21-25';'Curve 1-20        '];
+[m,i] = min(error);
+fprintf("The minimum error is %8.3f for line %s for file %s\n\n", m,line(i,1:18),fileName);
+```
+
+## Question 3
